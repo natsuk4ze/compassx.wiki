@@ -33,7 +33,7 @@ In Android, the sensors on each device are different, so there are individual di
 
 ## True heading
 
-### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
+### - iOS: Use CoreLocation library's CLLocationManager. Obtain using [CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading).
 
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
@@ -41,7 +41,7 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 }
 ```
 
-### - Android: android.hardware.Sensor ライブラリの[Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING)を使う。
+### - Android: Use [Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING) from the android.hardware.Sensor library.
 
 ```kotlin
 override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
@@ -51,17 +51,17 @@ override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPlugi
 }
 ```
 
-しかし、`Sensor.TYPE_HEADING`はAPI33から追加された上に、搭載されているAndroidデバイスはまだ少ない。よって、
-ほとんどの場合は[Sensor.TYPE_ROTATION_VECTOR](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_ROTATION_VECTOR)をdeclinationで修正して計算する必要がある。
+However, Sensor.TYPE_HEADING was added from API 33 and is still rare in Android devices. Therefore, in most cases, it is necessary to calculate using [Sensor.TYPE_ROTATION_VECTOR](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_ROTATION_VECTOR) adjusted with declination.
 
-地磁気に基づく方位角（azimuth）に地磁気の偏差（declination）を加えることで、真北に基づく方位角（trueHeading）を求める。
+Calculate the true heading based on the true north by adding the magnetic declination to the azimuth based on the geomagnetic north.
 
-**計算式: trueHeading = azimuth + declination**
-> Azimuth (地磁気方位): これは、特定の地点から見た目標までの方向を地磁気の北を基準にした角度で表したものです。
+Calculation formula: trueHeading = azimuth + declination
 
-> Declination (地磁気の偏差): 地磁気の偏差は、ある場所における地磁気の北（磁北）と地理的な北（真北）との間の角度差です。この値は地理的な位置によって異なり、また時間の経過とともに変化します。
+Azimuth (Geomagnetic direction): This is the angle based on geomagnetic north representing the direction to a target from a specific point.
 
-センサーを追加
+Declination (Magnetic declination): Magnetic declination is the angular difference between magnetic north (geomagnetic north) and geographic north (true north) at a location. This value varies by geographic location and changes over time.
+
+Add sensor
 ```kotlin
 override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
     ///
@@ -70,7 +70,7 @@ override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPlugi
 }
 ```
 
-ROTATION_VECTORセンサーで、azimuthを計算
+Calculate azimuth with ROTATION_VECTOR sensor
 ```kotlin
 override fun onSensorChanged(event: SensorEvent) {
     if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
@@ -83,7 +83,7 @@ override fun onSensorChanged(event: SensorEvent) {
 }
 ```
 
-位置情報を取得し、GeomagneticFieldから、declinationを求める
+Obtain location and calculate declination from GeomagneticField
 ```kotlin
 locationListener = object : LocationListener {
     override fun onLocationChanged(location: Location) {
@@ -104,7 +104,7 @@ private fun calculateTrueHeading(azimuth: Float): Float {
 }
 ```
 
-azimuthとdeclinationからtrueHeadingを計算
+Calculate trueHeading from azimuth and declination
 ```kotlin
 ///
 var trueHeading = azimuth + declination
@@ -114,19 +114,18 @@ return trueHeading
 ```
 
 ## Accuracy
-物理的なセンサーを使用する都合上、不安定。正確さが求められる場面では、ユーザーに[キャリブレーション](https://www.youtube.com/watch?v=cCMVQ5hxrRM)を求める必要がある。Androidでは、デバイス毎に搭載されているセンサーも違うため、差が大きい。
+Due to the use of physical sensors, results can be unstable. Calibration may be necessary in situations where accuracy is crucial. On Android, the type of sensors varies by device, leading to significant differences.
 
-### - iOS: [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
-推定誤差。大きい程ずれていることになる。推定できない場合は負の値が返される。(degree)
+### - iOS: Obtain using [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy).
+Estimated error. Larger values indicate greater deviation. Negative values are returned when estimation is not possible. (degrees)
 ```swift
 public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHeading: CLHeading) {
     eventSink?(newHeading.headingAccuracy)
 }
 ```
 
-### - Android: SensorEventListenerで取得。
-
-[SensorManager.SENSOR_STATUS_ACCURACY](https://developer.android.com/reference/kotlin/android/hardware/SensorManager#sensor_status_accuracy_high)で精度が取得できる
+### - Android: Acquired through SensorEventListener.
+Accuracy can be obtained with [SensorManager.SENSOR_STATUS_ACCURACY](https://developer.android.com/reference/kotlin/android/hardware/SensorManager#sensor_status_accuracy_high)
 ```kotlin
 override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
     if (sensor != rotationVectorSensor && sensor != headingSensor) {
@@ -137,8 +136,8 @@ override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
 }
 ```
 
-[Rotation Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector)の
-event.values[4]で、推定誤差を取得できるが、推定するためのセンサーが搭載されていないデバイスも多く、その場合は-1が返される。(ラジアン)
+For [Rotation Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector),
+event.values[4] can provide the estimated error. However, many devices lack the necessary sensors for estimation, in which case -1 is returned. (radians)
 ```kotlin
 override fun onSensorChanged(event: SensorEvent) {
     if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
@@ -146,13 +145,14 @@ override fun onSensorChanged(event: SensorEvent) {
     }
 }
 ```
-[Heading Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#automotive_sensors)の
-event.values[1]で、推定誤差を取得できる。(degree)
+For [Heading Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#automotive_sensors),
+event.values[1] can provide the estimated error. (degrees)
 
 
-参考記事
-- [developing compass android application](https://talesofcode.com/developing-compass-android-application/)
-- [方位、方位角とは](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
-- [Sensor Type](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
-- [Android Compass Projet on GitHub](https://github.com/Kr0oked/Compass)
-- [getting heading by Apple](https://developer.apple.com/documentation/corelocation/getting_heading_and_course_information)
+References
+
+[Developing compass android application](https://talesofcode.com/developing-compass-android-application/)
+[About bearing and azimuth](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
+[Sensor Types](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
+[Android Compass Project on GitHub](https://github.com/Kr0oked/Compass)
+[Getting heading by Apple](https://developer.apple.com/documentation/corelocation/getting_heading_and_course_information)
