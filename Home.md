@@ -8,6 +8,9 @@ magneticHeading and trueHeading are two different types of orientations used to 
 
 CompassX uses trueHeading to obtain a more accurate value from north.
 
+## Why does Android require location information?
+While iOS has long had a standard API that provides true heading, Android has only recently implemented it since API 33, mostly because it requires getting the declination from the current location and calculating it manually.
+
 # Calibration
 
 ![How to calibrate compass](https://lh3.googleusercontent.com/eloZBMBLQ9o8CC_84rfN-JedVCdzStQhhbs1FImcgOEmUYoeijg-tS4xNh6Kmd234n4=w350)
