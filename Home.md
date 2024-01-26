@@ -14,9 +14,7 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 It is impossible to get perfect values with the physical compass sensor on the phone. However, calibration can improve accuracy.
 
-Hold the smartphone and draw the number "8" Repeat a couple of times.
-
-You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
+Hold the smartphone and draw the number "8" Repeat a couple of times.  You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
 
 ## 取得の仕方
 
