@@ -10,6 +10,14 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 # Calibration
 
+![How to calibrate compass](https://lh3.googleusercontent.com/eloZBMBLQ9o8CC_84rfN-JedVCdzStQhhbs1FImcgOEmUYoeijg-tS4xNh6Kmd234n4=w350)
+
+It is impossible to get perfect values with the physical compass sensor on the phone. However, calibration can improve accuracy.
+
+Hold the smartphone and draw the number "8" Repeat a couple of times.
+
+You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
+
 ## 取得の仕方
 
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
