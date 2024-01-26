@@ -111,10 +111,10 @@ if (trueHeading >= 360) trueHeading -= 360
 return trueHeading
 ```
 
-# Accuracy
+## Accuracy
 物理的なセンサーを使用する都合上、不安定。正確さが求められる場面では、ユーザーに[キャリブレーション](https://www.youtube.com/watch?v=cCMVQ5hxrRM)を求める必要がある。Androidでは、デバイス毎に搭載されているセンサーも違うため、差が大きい。
 
-## 取得の仕方
+### 取得の仕方
 
 ### - iOS: [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
 推定誤差。大きい程ずれていることになる。推定できない場合は負の値が返される。(degree)
