@@ -1,12 +1,12 @@
 # True Heading
 
-magneticHeadingとtrueHeadingは、方向を示すために使用される2つの異なる種類の方位です。
+magneticHeading and trueHeading are two different types of orientations used to indicate direction.
 
-magneticHeading: これは地磁気に基づいた方位です。つまり、地球の磁場が示す北を基準とした方位角です。この値は地磁気の影響を受けるため、地理的な位置や地磁気の変動によって異なります。
+magneticHeading: This is an orientation based on the geomagnetic field. That is, it is the azimuth angle with respect to north as indicated by the earth's magnetic field. This value is affected by the geomagnetic field and therefore depends on geographic location and variations in the geomagnetic field.
 
-trueHeading: これは地理的な北極（真北）を基準とした方位角です。真北は地球の回転軸に基づいているため、地磁気の影響を受けません。しかし、真北を正確に求めるには、デバイスの現在位置と地磁気の偏差を考慮する必要があります。
+trueHeading: This is the azimuth relative to the geographic north pole (true north). Since true north is based on the earth's axis of rotation, it is not affected by the geomagnetic field. However, to accurately determine true north, the deviation between the device's current position and the geomagnetic field must be taken into account.
 
-今回はより正確な北からの値を求めるためにtrueHeadingを利用する。
+CompassX uses trueHeading to obtain a more accurate value from north.
 
 # Calibration
 
