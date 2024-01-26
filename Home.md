@@ -16,6 +16,8 @@ It is impossible to get perfect values with the physical compass sensor on the p
 
 Hold the smartphone and draw the number "8" Repeat a couple of times.  You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
 
+# Checking the accuracy of CompassX
+
 ## 取得の仕方
 
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
