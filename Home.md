@@ -43,11 +43,11 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 
 ### - Android: Use [Sensor.TYPE_HEADING](https://developer.android.com/reference/android/hardware/Sensor#STRING_TYPE_HEADING) from the android.hardware.Sensor library.
 
-```kotlin
-override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
-    context = flutterPluginBinding.applicationContext
-    sensorManager = context?.getSystemService(Context.SENSOR_SERVICE) as SensorManager
-    headingSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_HEADING)
+```java
+public void onAttachedToEngine(FlutterPlugin.FlutterPluginBinding flutterPluginBinding) {
+    context = flutterPluginBinding.getApplicationContext();
+    sensorManager = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
+    headingSensor = sensorManager.getDefaultSensor(Sensor.TYPE_HEADING);
 }
 ```
 
@@ -62,55 +62,58 @@ Azimuth (Geomagnetic direction): This is the angle based on geomagnetic north re
 Declination (Magnetic declination): Magnetic declination is the angular difference between magnetic north (geomagnetic north) and geographic north (true north) at a location. This value varies by geographic location and changes over time.
 
 Add sensor
-```kotlin
-override fun onAttachedToEngine(flutterPluginBinding: FlutterPlugin.FlutterPluginBinding) {
+```java
+public void onAttachedToEngine(FlutterPlugin.FlutterPluginBinding flutterPluginBinding) {
     ///
-    rotationVectorSensor = sensorManager?.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
+    rotationVectorSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
     ///
 }
 ```
 
 Calculate azimuth with ROTATION_VECTOR sensor
-```kotlin
-override fun onSensorChanged(event: SensorEvent) {
-    if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
-        val rotationMatrix = FloatArray(9)
-        SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
-        val orientationAngles = FloatArray(3)
-        SensorManager.getOrientation(rotationMatrix, orientationAngles)
-        val azimuth = Math.toDegrees(orientationAngles[0].toDouble()).toFloat()
-    }
+```java
+public void onSensorChanged(SensorEvent event) {
+    if (event.sensor.getType() == Sensor.TYPE_ROTATION_VECTOR) {
+        float[] rotationMatrix = new float[9];
+        SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values);
+        float[] orientationAngles = new float[3];
+        SensorManager.getOrientation(rotationMatrix, orientationAngles);
+        float azimuth = (float) Math.toDegrees(orientationAngles[0]);
+        float trueHeading = calculateTrueHeading(azimuth);
+        float accuracyRadian = event.values[4];
+        float accuracy =
+                accuracyRadian != -1 ? (float) Math.toDegrees(accuracyRadian) : -1;
+        if (Math.abs(lastTrueHeading - trueHeading) > headingChangeThreshold) {
+            lastTrueHeading = trueHeading;
+            notifyCompassChangeListeners(events, trueHeading, accuracy,
+                    shouldCalibrate);
+        }
+    } 
 }
 ```
 
-Obtain location and calculate declination from GeomagneticField
-```kotlin
-locationListener = object : LocationListener {
-    override fun onLocationChanged(location: Location) {
-        currentLocation = location
-    }
-    ///
+Obtain location and calculate trueHeading from azimuth and declination
+```java
+public CompassXPlugin() {
+    locationListener = new LocationListener() {
+        @Override
+        public void onLocationChanged(Location location) {
+            currentLocation = location;
+        }
+     ///
+    };
 }
-private fun calculateTrueHeading(azimuth: Float): Float {
-    val declination = currentLocation?.let {
-        val geoField = GeomagneticField(
-            it.latitude.toFloat(),
-            it.longitude.toFloat(),
-            it.altitude.toFloat(),
-            System.currentTimeMillis()
-        )
-        geoField.declination
-    } ?: 0f
+private float calculateTrueHeading(float azimuth) {
+    float declination =
+            currentLocation != null
+                    ? new GeomagneticField((float) currentLocation.getLatitude(),
+                            (float) currentLocation.getLongitude(),
+                            (float) currentLocation.getAltitude(),
+                            System.currentTimeMillis()).getDeclination()
+                    : 0f;
+    float trueHeading = (azimuth + declination + 360) % 360;
+    return trueHeading;
 }
-```
-
-Calculate trueHeading from azimuth and declination
-```kotlin
-///
-var trueHeading = azimuth + declination
-if (trueHeading < 0) trueHeading += 360
-if (trueHeading >= 360) trueHeading -= 360
-return trueHeading
 ```
 
 ## Accuracy
@@ -126,27 +129,35 @@ public func locationManager(_ manager: CLLocationManager, didUpdateHeading newHe
 
 ### - Android: Acquired through SensorEventListener.
 Accuracy can be obtained with [SensorManager.SENSOR_STATUS_ACCURACY](https://developer.android.com/reference/kotlin/android/hardware/SensorManager#sensor_status_accuracy_high)
-```kotlin
-override fun onAccuracyChanged(sensor: Sensor, accuracy: Int) {
-    if (sensor != rotationVectorSensor && sensor != headingSensor) {
-        return
-    }
-    val shouldCalibrate = accuracy != SensorManager.SENSOR_STATUS_ACCURACY_HIGH
-    events.success(shouldCalibrate)
+```java
+public void onAccuracyChanged(Sensor sensor, int accuracy) {
+    if (sensor != rotationVectorSensor && sensor != headingSensor) return;
+    shouldCalibrate = accuracy != SensorManager.SENSOR_STATUS_ACCURACY_HIGH;
 }
 ```
 
 For [Rotation Vector Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#rotation_vector),
 event.values[4] can provide the estimated error. However, many devices lack the necessary sensors for estimation, in which case -1 is returned. (radians)
-```kotlin
-override fun onSensorChanged(event: SensorEvent) {
-    if (event.sensor.type == Sensor.TYPE_ROTATION_VECTOR) {
-       var estimatedAccuracy = event.values[4]
+```java
+public void onSensorChanged(SensorEvent event) {
+    if (event.sensor.getType() == Sensor.TYPE_ROTATION_VECTOR) {
+        ///
+        float accuracyRadian = event.values[4];
+        float accuracy =
+                accuracyRadian != -1 ? (float) Math.toDegrees(accuracyRadian) : -1;
+        ///
     }
 }
 ```
 For [Heading Sensor](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja#automotive_sensors),
 event.values[1] can provide the estimated error. (degrees)
+```java
+} else if (event.sensor.getType() == Sensor.TYPE_HEADING) {
+    float heading = event.values[0];
+    float accuracy = event.values[1];
+    ///
+}
+```
 
 
 # References
