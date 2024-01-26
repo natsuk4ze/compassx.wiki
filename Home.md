@@ -15,10 +15,10 @@ While iOS has long had a standard API that provides true heading, Android has on
 
 ![How to calibrate compass](https://lh3.googleusercontent.com/eloZBMBLQ9o8CC_84rfN-JedVCdzStQhhbs1FImcgOEmUYoeijg-tS4xNh6Kmd234n4=w350)
 
+Hold the smartphone and draw the number "8" Repeat a couple of times.  You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
+
 It is impossible to get perfect values with the physical compass sensor on the phone. However, calibration can improve accuracy.  
 In situations where high accuracy is required, it is recommended that users be prompted to calibrate each time.
-
-Hold the smartphone and draw the number "8" Repeat a couple of times.  You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
 
 # Checking the accuracy of CompassX
 
