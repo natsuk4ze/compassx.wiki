@@ -84,14 +84,7 @@ public void onSensorChanged(SensorEvent event) {
         SensorManager.getOrientation(rotationMatrix, orientationAngles);
         float azimuth = (float) Math.toDegrees(orientationAngles[0]);
         float trueHeading = calculateTrueHeading(azimuth);
-        float accuracyRadian = event.values[4];
-        float accuracy =
-                accuracyRadian != -1 ? (float) Math.toDegrees(accuracyRadian) : -1;
-        if (Math.abs(lastTrueHeading - trueHeading) > headingChangeThreshold) {
-            lastTrueHeading = trueHeading;
-            notifyCompassChangeListeners(events, trueHeading, accuracy,
-                    shouldCalibrate);
-        }
+        ///
     } 
 }
 ```
