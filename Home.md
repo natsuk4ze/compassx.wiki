@@ -17,7 +17,18 @@ It is impossible to get perfect values with the physical compass sensor on the p
 Hold the smartphone and draw the number "8" Repeat a couple of times.  You can see more details on [google maps](https://arc.net/l/quote/rshihwtu).
 
 # Checking the accuracy of CompassX
+
+Prepare an actual iOS device.
+
+1. Go to Settings -> Privacy & Security -> Location Service -> System Service -> Calibrate Compass = On
+2. Go to Settings -> Compass app -> Use true north = On
+
+After calibrating the device sufficiently, compare the CompassX `heading` with the iOS compass app.
+
+Android will be compared to the iOS device prepared here.
+Unfortunately, Google does not provide a standard compass app, we do not recommend using third-party apps from the Google Play Store for measuring accuracy. You don't know if they really provide true heading.
 In Android, the sensors on each device are different, so there are individual differences.
+
 ## 取得の仕方
 
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
