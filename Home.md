@@ -151,8 +151,8 @@ event.values[1] can provide the estimated error. (degrees)
 
 References
 
-[Developing compass android application](https://talesofcode.com/developing-compass-android-application/)
-[About bearing and azimuth](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
-[Sensor Types](https://source.android.com/docs/core/interaction/sensors/sensor-types?hl=ja)
-[Android Compass Project on GitHub](https://github.com/Kr0oked/Compass)
-[Getting heading by Apple](https://developer.apple.com/documentation/corelocation/getting_heading_and_course_information)
+- [Developing compass android application](https://talesofcode.com/developing-compass-android-application/)
+- [About bearing and azimuth](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
+- [Sensor Types](https://source.android.com/docs/core/interaction/sensors/sensor-types)
+- [Android Compass Project on GitHub](https://github.com/Kr0oked/Compass)
+- [Getting heading by Apple](https://developer.apple.com/documentation/corelocation/getting_heading_and_course_information)
