@@ -29,7 +29,7 @@ Android will be compared to the iOS device prepared here.
 Unfortunately, Google does not provide a standard compass app, we do not recommend using third-party apps from the Google Play Store for measuring accuracy. You don't know if they really provide true heading.
 In Android, the sensors on each device are different, so there are individual differences.
 
-## 取得の仕方
+# How does it work
 
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
 
