@@ -149,7 +149,7 @@ For [Heading Sensor](https://source.android.com/docs/core/interaction/sensors/se
 event.values[1] can provide the estimated error. (degrees)
 
 
-References
+# References
 
 - [Developing compass android application](https://talesofcode.com/developing-compass-android-application/)
 - [About bearing and azimuth](https://www.jmc.or.jp/keihatsu-kyouiku/faq/faq-map-list/faq-map-page2/)
