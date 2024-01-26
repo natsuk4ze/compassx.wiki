@@ -31,6 +31,8 @@ In Android, the sensors on each device are different, so there are individual di
 
 # How does it work
 
+## True heading
+
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
 
 ```swift
@@ -113,8 +115,6 @@ return trueHeading
 
 ## Accuracy
 物理的なセンサーを使用する都合上、不安定。正確さが求められる場面では、ユーザーに[キャリブレーション](https://www.youtube.com/watch?v=cCMVQ5hxrRM)を求める必要がある。Androidでは、デバイス毎に搭載されているセンサーも違うため、差が大きい。
-
-### 取得の仕方
 
 ### - iOS: [CLHeading.headingAccuracy](https://developer.apple.com/documentation/corelocation/clheading/1423705-headingaccuracy)で取得できる。
 推定誤差。大きい程ずれていることになる。推定できない場合は負の値が返される。(degree)
