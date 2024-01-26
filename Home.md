@@ -8,6 +8,8 @@ trueHeading: これは地理的な北極（真北）を基準とした方位角�
 
 今回はより正確な北からの値を求めるためにtrueHeadingを利用する。
 
+# Calibration
+
 ## 取得の仕方
 
 ### - iOS: CoreLocation ライブラリのCLLocationManagerを使う。[CLHeading.trueHeading](https://developer.apple.com/documentation/corelocation/clheading/1423568-trueheading)で取得できる。
