@@ -6,7 +6,11 @@ magneticHeading and trueHeading are two different types of orientations used to 
 
 **true heading**: This is the azimuth relative to the geographic north pole (true north). Since true north is based on the earth's axis of rotation, it is not affected by the geomagnetic field. However, to accurately determine true north, the deviation between the device's current position and the geomagnetic field must be taken into account.
 
-CompassX uses trueHeading to obtain a more accurate value from north.
+>Calculation formula: true heading = azimuth (magnetic heading) + declination (magnetic declination)
+
+Magnetic declination shifts with location and time. For example, the magnetic declination in Tokyo, Japan around 2024 is about -7.3 degrees, which means there is a difference of 7.3 degrees between magnetic heading and true heading.
+
+**CompassX uses trueHeading to obtain a more accurate value from north.**
 
 ## Why does Android require location information?
 While iOS has long had a standard API that provides true heading, Android has only recently implemented it since API 33, mostly because it requires getting the declination from the current location and calculating it manually.
@@ -59,7 +63,7 @@ However, Sensor.TYPE_HEADING was added from API 33 and is still rare in Android 
 
 Calculate the true heading based on the true north by adding the magnetic declination to the azimuth based on the geomagnetic north.
 
-Calculation formula: trueHeading = azimuth + declination
+>Calculation formula: trueHeading = azimuth (magnetic heading) + declination (magnetic declination)
 
 Azimuth (Geomagnetic direction): This is the angle based on geomagnetic north representing the direction to a target from a specific point.
 
