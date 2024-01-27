@@ -6,7 +6,7 @@ magneticHeading and trueHeading are two different types of orientations used to 
 
 **true heading**: This is the azimuth relative to the geographic north pole (true north). Since true north is based on the earth's axis of rotation, it is not affected by the geomagnetic field. However, to accurately determine true north, the deviation between the device's current position and the geomagnetic field must be taken into account.
 
->Calculation formula: true heading = azimuth (magnetic heading) + declination (magnetic declination)
+>Calculation formula: true heading = magnetic heading + magnetic declination
 
 Magnetic declination shifts with location and time. For example, the magnetic declination in Tokyo, Japan around 2024 is about -7.3 degrees, which means there is a difference of 7.3 degrees between magnetic heading and true heading.
 
