@@ -10,7 +10,7 @@ magneticHeading and trueHeading are two different types of orientations used to 
 
 Magnetic declination shifts with location and time. For example, the magnetic declination in Tokyo, Japan around 2024 is about -7.3 degrees, which means there is a difference of 7.3 degrees between magnetic heading and true heading.
 
-**CompassX uses trueHeading to obtain a more accurate value from north.**
+**CompassX uses true heading to obtain a more accurate value from north.**
 
 ## Why does Android require location information?
 While iOS has long had a standard API that provides true heading, Android has only recently implemented it since API 33, mostly because it requires getting the declination from the current location and calculating it manually.
