@@ -65,7 +65,7 @@ Calculate the true heading based on the true north by adding the magnetic declin
 
 >Calculation formula: trueHeading = azimuth (magnetic heading) + declination (magnetic declination)
 
-Azimuth (Geomagnetic direction): This is the angle based on geomagnetic north representing the direction to a target from a specific point.
+Azimuth (Magnetic heading): This is the angle based on geomagnetic north representing the direction to a target from a specific point.
 
 Declination (Magnetic declination): Magnetic declination is the angular difference between magnetic north (geomagnetic north) and geographic north (true north) at a location. This value varies by geographic location and changes over time.
 
