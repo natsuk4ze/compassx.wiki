@@ -12,7 +12,7 @@ Magnetic declination shifts with location and time. For example, the magnetic de
 
 **CompassX uses true heading to obtain a more accurate value from north.**
 
-## Why does Android require location information?
+## Why does Android require location permission?
 While iOS has long had a standard API that provides true heading, Android has only recently implemented it since API 33, mostly because it requires getting the declination from the current location and calculating it manually.
 
 # Calibration
