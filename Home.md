@@ -31,7 +31,7 @@ Prepare an actual iOS device.
 1. Go to Settings -> Privacy & Security -> Location Service -> System Service -> Calibrate Compass = On
 2. Go to Settings -> Compass app -> Use true north = On
 
-After calibrating the device sufficiently, compare the CompassX `heading` with the iOS compass app.
+After calibrating the device sufficiently, compare the CompassX `heading` with the iOS default compass app.
 
 Android will be compared to the iOS device prepared here.
 Unfortunately, Google does not provide a standard compass app, we do not recommend using third-party apps from the Google Play Store for measuring accuracy. You don't know if they really provide true heading.
